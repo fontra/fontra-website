@@ -10,6 +10,43 @@
 <body>
 <a href="https://fontra.xyz"><img class="icon" src="./fontra-icon.svg" /></a>
 <h1>Changelog for Fontra</h1>
+<h2 id="2026.12.0"><a href="#2026.12.0">2026-12-18 [version 2026.12.0]</a></h2>
+<h3>New features</h3>
+<ul>
+<li>[editor] Make pin behavior during layout changes (such as designspace navigation) for the editing glyph customizable. <a href="https://github.com/fontra/fontra/pull/2856">PR 2856</a></li>
+<li>[editor] Add a customizable scale factor for the text size, to users can calibrate the text size to match physical reality. There is a new field for this in the "Editor Behavior" panel (part of the "Fontra" menu). See also <a href="https://graphicore.github.io/varla-varfo/explorations/calibrate/">this article</a> by Lasse Fister. <a href="https://github.com/fontra/fontra/issues/2651">Issue 2651</a>, <a href="https://github.com/fontra/fontra/pull/2855">PR 2855</a></li>
+<li>[plugins] Plugin <code>start</code> functions will get passed a third argument containing selected Fontra modules. <a href="https://github.com/fontra/fontra/pull/2854">PR 2854</a></li>
+<li>[fontra-pak] Add "Open Recent" menu. Contributed by Adrien Alais. <a href="https://github.com/fontra/fontra-pak/issues/305">fontra-pak Issue 305</a>, <a href="https://github.com/fontra/fontra-pak/pull/319">fontra-pak PR 319</a></li>
+<li>[plugins] Use a user-settable local folder for plugins, to make it easier to develop plugins locally. Fontra Pak now has a Preferences panel for this. <a href="https://github.com/fontra/fontra/pull/2839">PR 2839</a>, <a href="https://github.com/fontra/fontra-pak/pull/317">fontra-pak PR 317</a></li>
+</ul>
+<h3>Improvements</h3>
+<ul>
+<li>[plugins] Miscellaneous improvements for plugins: expose more core internals; expose web components; allow plugins to specify a minimum Fontra version. <a href="https://github.com/fontra/fontra/pull/2864">PR 2864</a></li>
+<li>[fontra pak/windows/linux] Raise existing instance when launched without arguments. Contributed by Adrien Alais. <a href="https://github.com/fontra/fontra-pak/pull/337">fontra-pak PR 337</a></li>
+<li>[fontra pak] Make manually checking for updates non-blocking. Contributed by Adrien Alais. <a href="https://github.com/fontra/fontra-pak/pull/334">fontra-pak PR 334</a></li>
+<li>[fontra pak] Handle reporting unsupported file types more consistently. Contributed by Adrien Alais. <a href="https://github.com/fontra/fontra-pak/pull/333">fontra-pak PR 333</a></li>
+<li>[plugins] Make addSidebarPanel() register the (shortcut) action, so plugin sidebar panels can get shortcuts, too. <a href="https://github.com/fontra/fontra/pull/2859">PR 2859</a></li>
+<li>[plugins] Make addEditTool() register the (shortcut) action, so plugin tools can get shortcuts, too. Also let plugin tools provide their own name. <a href="https://github.com/fontra/fontra/issues/2846">Issue 2846</a>, <a href="https://github.com/fontra/fontra/pull/2858">PR 2858</a>, <a href="https://github.com/fontra/fontra/pull/2860">PR 2860</a></li>
+<li>[fontra-pak] Delete temporary export log file when an export is cancelled. Contributed by Adrien Alais. <a href="https://github.com/fontra/fontra-pak/pull/331">fontra-pak PR 331</a></li>
+<li>[plugins] Improve the URL scheme a bit: use plugin URLs with a scheme or local urls starting with a slash as-is; other paths are interpreted as github paths and routed via jsdelivr. <a href="https://github.com/fontra/fontra/issues/2847">Issue 2847</a>, <a href="https://github.com/fontra/fontra/pull/2857">PR 2857</a></li>
+<li>[fontra pak] Improve persistence of main window geometry. Contributed by Adrien Alais. <a href="https://github.com/fontra/fontra-pak/pull/330">fontra-pak PR 330</a></li>
+<li>[fontra pak/windows] Fix browser focusing issue on Windows. Contributed by Adrien Alais. <a href="https://github.com/fontra/fontra-pak/pull/324">fontra-pak PR 324</a></li>
+<li>[fontra pak/windows/linux] Speed up opening fonts when Fontra Pak is already running. Contributed by Adrien Alais. <a href="https://github.com/fontra/fontra-pak/pull/322">fontra-pak PR 322</a></li>
+<li>[fontra pak] Prevent confusing errors when unrecognized file types are dropped onto the drop area. Contributed by Adrien Alais. <a href="https://github.com/fontra/fontra-pak/pull/318">fontra-pak PR 318</a></li>
+<li>[fontra pak] Miscellaneous visual and coding improvements, contributed by Adrien Alais. <a href="https://github.com/fontra/fontra-pak/pull/312">fontra-pak PR 312</a></li>
+<li>[fontra pak/windows] Register selected file types with the Fontra Pak application. Contributed by Tarik Rokhsane. <a href="https://github.com/fontra/fontra-pak/issues/210">fontra-pak Issue 210</a>, <a href="https://github.com/fontra/fontra-pak/pull/306">fontra-pak PR 306</a>, <a href="https://github.com/fontra/fontra-pak/pull/315">fontra-pak PR 315</a>, <a href="https://github.com/fontra/fontra-pak/pull/316">fontra-pak PR 316</a></li>
+<li>[fontra pak] Added Help menu, added Quit menu item, reorganized buttons, improved tabbing behavior. Contributed by Adrien Alais. <a href="https://github.com/fontra/fontra-pak/pull/307">fontra-pak PR 307</a>, <a href="https://github.com/fontra/fontra-pak/pull/308">fontra-pak PR 308</a>, <a href="https://github.com/fontra/fontra-pak/pull/309">fontra-pak PR 309</a></li>
+</ul>
+<h3>Fixes</h3>
+<ul>
+<li>[persistent settings] Prevent localStorage event feedback loop. <a href="https://github.com/fontra/fontra/pull/2862">PR 2862</a></li>
+<li>[shaping] Fix an incompatibility with Fontra's mark-to-ligature emulation: attach marks to a ligature without numbered anchors as to a base. Contributed by Santhosh Thottingal. <a href="https://github.com/fontra/fontra/pull/2861">PR 2861</a></li>
+<li>[fontra pak/windows] Fix visual glitch when the user changes the OS light/dark settings. Contributed by Adrien Alais. <a href="https://github.com/fontra/fontra-pak/pull/338">fontra-pak PR 338</a></li>
+<li>[fontra pak] Check for open projects when quitting via Quit action. Contributed by Adrien Alais. <a href="https://github.com/fontra/fontra-pak/pull/332">fontra-pak PR 332</a></li>
+<li>[fontra pak/linux] Fix a bundling issue on Linux, preventing a crash in some environments. Contributed by Tarik Rokhsane. <a href="https://github.com/fontra/fontra-pak/pull/323">fontra-pak PR 323</a></li>
+<li>[fontra pak] Don't show download menu when running as flatpak. Contributed by Adrien Alais. <a href="https://github.com/fontra/fontra-pak/pull/328">fontra-pak PR 328</a></li>
+<li>[fontra pak] Fix dialog display when the main window is minimized. Contributed by Adrien Alais. <a href="https://github.com/fontra/fontra-pak/pull/329">fontra-pak PR 329</a></li>
+</ul>
 <h2 id="2026.10.2"><a href="#2026.10.2">2026-10-30 [version 2026.10.2]</a></h2>
 <h3>Fixes</h3>
 <ul>
